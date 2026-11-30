@@ -11,7 +11,9 @@
 ## Vercel の設定
 1. このリポジトリを Vercel で Import（Framework Preset は「Other」）
 2. 「Storage」→「Neon」（Free プラン）を作成してこのプロジェクトに Connect（`DATABASE_URL` が自動で入ります）
-3. 「Settings」→「Environment Variables」に `ANTHROPIC_API_KEY` を追加
+3. 「Settings」→「Environment Variables」に読み取り用のキーを追加
+   - 無料: `GEMINI_API_KEY`（Google AI Studio で発行。あればこちらを優先）
+   - 有料: `ANTHROPIC_API_KEY`
    - 任意: `ANTHROPIC_MODEL`（既定 `claude-sonnet-5-5`）、`SCAN_DAILY_LIMIT`（1日の読み取り上限、既定 60）
 4. Redeploy
 
