@@ -84,8 +84,12 @@ module.exports = async (req, res) => {
     });
     const j = await r.json().catch(() => null);
     if (!r.ok) {
-      const t = j && j.error && j.error.type;
-      return res.status(502).json({ error: t === 'authentication_error' ? 'no_api_key' : 'upstream_error', detail: t || r.status });
+      const t = j && j.error && j.error.type, m = (j && j.error && j.error.message) || '';
+      const code = t === 'authentication_error' ? 'no_api_key'
+        : /credit balance/i.test(m) ? 'no_credit'
+        : t === 'not_found_error' ? 'bad_model'
+        : t === 'rate_limit_error' || t === 'overloaded_error' ? 'busy' : 'upstream_error';
+      return res.status(502).json({ error: code, detail: t || r.status, message: m.slice(0, 200) });
     }
     const text = (j.content || []).filter(b => b.type === 'text').map(b => b.text).join('');
     const out = parseJson(text);
