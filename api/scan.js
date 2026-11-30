@@ -52,7 +52,8 @@ async function gemini(res, image, text) {
         }),
       });
       const j = await r.json().catch(() => null);
-      if (r.status === 404) { last = 'bad_model'; continue; }
+      if (r.status === 404) { last = last || 'bad_model'; continue; }
+      if (r.status >= 500 || r.status === 429) { last = r.status === 429 ? 'free_limit' : 'busy'; continue; }
       if (!r.ok) {
         const st = j && j.error && j.error.status, m = (j && j.error && j.error.message) || '';
         const code = r.status === 429 ? 'free_limit'
